@@ -1,33 +1,69 @@
-# Moda
+# Conteúdo de moda
 
-Um ponto de partida para reunir ideias, referências e práticas de moda. Adapte as sugestões ao seu estilo, clima, rotina e orçamento.
+Banco inicial de referências e pautas para criar conteúdos de moda. As pautas são rascunhos editoriais para adaptar.
 
-## Conheça seu guarda-roupa
+## Referências para pesquisar
 
-Separe as peças que usa com frequência, as que precisam de ajuste e as que já não fazem sentido para você. Observe as cores, os caimentos e os materiais que gosta de vestir. Antes de comprar, pense em três combinações possíveis com o que já tem.
+### Moda brasileira e história
 
-## Monte combinações
+[MASP — Arte na moda: coleção MASP Rhodia](https://masp.org.br/exposicoes/arte-na-moda-colecao-masp-rhodia): roupas criadas em colaboração entre artistas e estilistas na década de 1960. A exposição apresentou 79 peças da coleção. Ponto de partida para falar de estampa, arte e roupa.
 
-Comece por uma peça que queira usar e escolha as demais a partir dela. Experimente equilibrar proporções: uma parte mais ampla pode ser combinada com outra mais ajustada, se esse contraste agradar.
+[Itaú Cultural — Ocupação Zuzu Angel: coleções](https://www.itaucultural.org.br/ocupacao/zuzu-angel/colecoes/): linha do tempo e imagens das coleções. Útil para pesquisar a trajetória de Zuzu e a moda brasileira.
 
-Para um look casual, experimente camiseta, calça confortável e tênis. Para o trabalho, uma camisa ou blusa, calça de alfaiataria e sapato confortável podem funcionar. Em uma ocasião especial, escolha uma peça principal e complemente com acessórios que conversem com ela.
+### Passarela e arquivo visual
 
-Não há fórmula obrigatória: teste, fotografe e anote o que faz você se sentir bem.
+[Vogue Runway — Image Archive](https://www.vogue.com/fashion-shows/image-archive): pesquisa visual de desfiles por características como cor, tecido e detalhe. Bom para comparar silhuetas e registrar referências de styling.
 
-## Cores e texturas
+[V&A — Fashion](https://www.vam.ac.uk/collections/fashion): coleção e artigos sobre vestuário de diferentes períodos. Útil para observar construção, silhueta, acessórios e contexto histórico.
 
-Para uma combinação simples, escolha uma cor principal e acrescente neutros. Se quiser contraste, experimente duas cores em pequenos pontos do look. Jeans, tricô e tecidos lisos criam interesse mesmo em uma paleta discreta.
+### Indústria e transparência
 
-## Tecidos e caimento
+[Fashion Revolution Brasil — Índice de Transparência da Moda Brasil](https://fashionrevolutionbrasil.org/indice-transparencia-moda-brasil-2024/): página sobre a edição comparativa e a divulgação de informações sociais e ambientais por marcas. Transparência não é o mesmo que certificação de boas práticas. Na consulta, o leitor do relatório embutido estava indisponível.
 
-Toque o tecido e observe estrutura, transparência e movimento. Confira a composição e as instruções na etiqueta. Ao provar, sente, caminhe e levante os braços para verificar conforto e ajuste. Uma pequena alteração de barra ou cintura pode ajudar uma peça a vestir melhor.
+## Pautas para criar
 
-## Cuidados com as peças
+### Arte que virou roupa
 
-Leia a etiqueta antes de lavar, secar ou passar. Separe por cor e siga as orientações de cada material. Guarde as roupas limpas e completamente secas; dobre malhas pesadas para evitar deformação. Considere consertar, ajustar, trocar ou doar peças que não usa mais.
+**Formato:** carrossel de 5 quadros. **Gancho:** “E se a estampa de uma roupa começasse como obra de arte?”
 
-## Registre suas referências
+**Roteiro:** abrir com a pergunta; apresentar a coleção MASP Rhodia; mostrar como cor, escala e repetição aparecem em uma peça; comparar um detalhe com uma composição própria; fechar perguntando qual estampa o público usaria. Referência: MASP, acima.
 
-Crie uma lista de ideias que quer experimentar e anote o motivo de cada escolha: cor, proporção, tecido ou ocasião. Ao salvar imagens e outros materiais, registre a fonte e respeite os direitos de uso.
+**Legenda-base:** “Na década de 1960, artistas e estilistas colaboraram em roupas da Rhodia. A coleção apresentada pelo MASP reúne 79 peças. Olhar para essas roupas também é olhar para encontros entre arte, moda e indústria. Qual detalhe chama mais a sua atenção?”
 
-Para cada ideia, registre a ocasião, as peças e cores, a fonte ou referência e o que deseja testar.
+### Zuzu Angel em dois momentos
+
+**Formato:** carrossel ou vídeo curto de linha do tempo. **Gancho:** “Do Rio à passarela: dois momentos da trajetória de Zuzu Angel.”
+
+**Roteiro:** em 1966, Zuzu apresentou 30 modelos no 2º Salão de Moda da Feira Brasileira do Atlântico e a coleção Soignée, no Rio. Em 1967, apresentou Fashion and Freedom no Copacabana Palace. Fechar convidando o público a conhecer as coleções na Ocupação Zuzu Angel do Itaú Cultural.
+
+**Visual:** linha do tempo, nome das coleções e detalhe de uma peça ou desenho com crédito. Conferir os dados e os direitos da imagem na fonte antes de publicar.
+
+### Uma passarela, três detalhes
+
+**Formato:** vídeo curto ou carrossel. **Gancho:** “Três detalhes que contam a história deste desfile.”
+
+**Roteiro:** escolher um desfile no Vogue Runway e registrar marca, temporada e data. Selecionar três looks da mesma coleção; observar paleta, proporção e textura; explicar como cada detalhe aparece no conjunto. Fechar com uma interpretação própria, sem chamar uma escolha isolada de tendência geral.
+
+**Captação:** abertura falando para a câmera; três telas com anotações e desenhos próprios; fechamento com pergunta ao público. Referência: Vogue Runway, acima.
+
+### Uma silhueta ao longo do tempo
+
+**Formato:** carrossel comparativo. **Gancho:** “Como a forma de uma peça muda com o tempo?”
+
+**Roteiro:** escolher duas peças documentadas no V&A que tenham um elemento em comum, como manga ou cintura. Registrar autor, data, material e contexto de cada uma. Comparar desenho e construção, apontar uma diferença e encerrar com uma releitura usando uma peça do próprio guarda-roupa.
+
+### A etiqueta como ponto de partida
+
+**Formato:** vídeo de detalhe. **Gancho:** “O que a etiqueta conta — e o que ela não conta?”
+
+**Roteiro:** mostrar a composição e as instruções de cuidado de uma peça própria; explicar a diferença entre composição, toque e caimento observando a peça; terminar com uma pergunta sobre origem e produção que a etiqueta sozinha não responde. Evitar afirmar que um tecido é sustentável sem contexto e fonte.
+
+### Transparência não é selo
+
+**Formato:** carrossel explicativo. **Gancho:** “Uma marca divulgar dados significa que ela é sustentável?”
+
+**Roteiro:** distinguir informação publicada de verificação de práticas; apresentar o objetivo do Índice de Transparência da Moda Brasil; sugerir que o público procure políticas e dados divulgados pelas marcas. A página da Fashion Revolution Brasil descreve a análise comparativa de 2018 a 2023. Não transformar a pontuação em garantia de conduta.
+
+## Da referência ao post
+
+Para cada ideia, registrar fonte e link, data de acesso, peça ou coleção observada, detalhe visual, contexto, formato e ângulo próprio. Antes de usar imagens de terceiros, conferir as condições de uso e creditar autores e instituições. Produzir as legendas e visuais finais com a voz do projeto.
