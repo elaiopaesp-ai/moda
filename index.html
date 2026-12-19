@@ -1,0 +1,107 @@
+<!doctype html>
+  <html lang="pt-BR">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ateliê de pautas</title>
+<style>
+:root{color-scheme:light;--ink:#25232a;--muted:#625b65;--accent:#713b5b;--line:#ded4db;--paper:#fffdfc}
+  *{box-sizing:border-box} body{margin:0;background:#f7f1f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#302333;color:#fff;padding:2.5rem max(1.2rem,calc((100vw - 1080px)/2))} header p{max-width:44rem;color:#e6dce4} h1,h2,h3,p{margin-top:0} h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin-bottom:.7rem}
+main{max-width:1080px;margin:0 auto;padding:1.5rem;display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:1.5rem;align-items:start}
+.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.25rem;box-shadow:0 6px 20px #3023330a}
+                                label{display:block;font-weight:650;margin:.8rem 0 .3rem} input,select,textarea,button{font:inherit} input,select,textarea{width:100%;padding:.65rem;border:1px solid #bfb1ba;border-radius:8px;background:#fff;color:var(--ink)} textarea{min-height:100px;resize:vertical}
+button,.file-button{border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:white;padding:.6rem .8rem;cursor:pointer;font-weight:650} button.secondary,.file-button{background:transparent;color:var(--accent)} button:hover,.file-button:hover{filter:brightness(.88)} :focus-visible{outline:3px solid #c65d9c;outline-offset:2px}
+.actions,.tools,.card-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem} .tools{margin:0 0 1rem} .tools input{flex:2;min-width:180px} .tools select{flex:1;min-width:150px} .card{margin:0 0 .75rem} .card h3{margin:.3rem 0} .card p{white-space:pre-wrap;overflow-wrap:anywhere} .tag{font-size:.8rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em} a{color:#713b5b;overflow-wrap:anywhere} .muted,small{color:var(--muted)} #status{min-height:1.5em} [hidden]{display:none!important}
+  @media(max-width:720px){main{grid-template-columns:1fr} header{padding:2rem 1.5rem}}
+</style>
+  </head>
+  <body>
+  <header><p>MODA · REFERÊNCIAS · PAUTAS</p><h1>Ateliê de pautas</h1><p>Um espaço para guardar fontes e desenvolver ideias de conteúdo. Os dados ficam neste navegador; exporte uma cópia para guardar ou transferir.</p></header>
+<main>
+<section class="panel" aria-labelledby="form-title"><h2 id="form-title">Nova ideia ou referência</h2>
+<form id="entry-form"><label for="type">Tipo</label><select id="type"><option>Referência</option><option>Pauta</option></select>
+  <label for="title">Título</label><input id="title" maxlength="150" required>
+  <label for="url">Link da fonte (opcional)</label><input id="url" type="url" placeholder="https://...">
+  <label for="notes">Notas</label><textarea id="notes" maxlength="3000" placeholder="Contexto, formato, gancho ou observações"></textarea>
+  <div class="actions"><button type="submit" id="save">Adicionar</button><button type="button" class="secondary" id="cancel" hidden>Cancelar edição</button></div></form><p id="status" role="status" aria-live="polite"></p></section>
+  <section aria-labelledby="list-title"><h2 id="list-title">Seu acervo</h2><p class="muted">Pesquise por título, notas ou link e filtre por tipo.</p>
+<div class="tools"><input id="search" type="search" aria-label="Pesquisar acervo" placeholder="Pesquisar"><select id="filter" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option><option>Referência</option><option>Pauta</option></select></div>
+  <div class="actions"><button class="secondary" id="export" type="button">Exportar JSON</button><label class="file-button" for="import">Importar JSON</label><input id="import" type="file" accept="application/json,.json" hidden></div><p id="count" class="muted" aria-live="polite"></p><div id="list"></div></section>
+  </main>
+  <script>
+  const $ = id => document.getElementById(id);
+const KEY = "atelie-pautas-v1";
+const seed = [
+{id:"masp",type:"Referência",title:"Arte na moda — MASP Rhodia",url:"https://masp.org.br/exposicoes/arte-na-moda-colecao-masp-rhodia",notes:"Coleção de moda e arte brasileira."},
+{id:"vogue",type:"Referência",title:"Vogue Runway Image Archive",url:"https://www.vogue.com/fashion-shows/image-archive",notes:"Busca visual por cores, tecidos e detalhes."},
+{id:"va",type:"Referência",title:"V&A Fashion",url:"https://www.vam.ac.uk/collections/fashion",notes:"Coleção e artigos sobre vestuário histórico."},
+{id:"fr",type:"Referência",title:"Índice de Transparência da Moda Brasil",url:"https://fashionrevolutionbrasil.org/indice-transparencia-moda-brasil-2024/",notes:"Informações divulgadas por marcas; não certifica conduta."},
+{id:"zuzu",type:"Referência",title:"Ocupação Zuzu Angel — Coleções",url:"https://www.itaucultural.org.br/ocupacao/zuzu-angel/colecoes/",notes:"Linha do tempo, imagens e informações sobre coleções."}
+];
+const safeURL = value => { try { return !value || ["http:","https:"].includes(new URL(value).protocol); } catch { return false; } };
+const valid = e => e && typeof e.id === "string" && ["Referência","Pauta"].includes(e.type) && typeof e.title === "string" && !!e.title.trim() && typeof e.url === "string" && safeURL(e.url) && typeof e.notes === "string";
+let entries = [], editing = null, locked = false;
+try { const raw = localStorage.getItem(KEY); entries = raw === null ? seed : JSON.parse(raw); if (!Array.isArray(entries) || !entries.every(valid)) throw Error(); } catch { locked = true; entries = []; }
+const status = message => { $("status").textContent = message; };
+if (locked) status("Não foi possível ler os dados locais. Importe uma cópia para restaurar.");
+function persist(next, restore = false) {
+  if (locked && !restore) { status("Os dados locais não puderam ser lidos; importe uma cópia antes de alterar."); return false; }
+  try { localStorage.setItem(KEY, JSON.stringify(next)); entries = next; locked = false; render(); return true; }
+    catch { status("Não foi possível salvar neste navegador. Seus dados não foram alterados."); return false; }
+}
+function resetForm() { $("entry-form").reset(); editing = null; $("save").textContent = "Adicionar"; $("cancel").hidden = true; $("form-title").textContent = "Nova ideia ou referência"; }
+function element(tag, value, cls) { const n = document.createElement(tag); n.textContent = value; if (cls) n.className = cls; return n; }
+function editEntry(e) { editing = e.id; $("type").value = e.type; $("title").value = e.title; $("url").value = e.url; $("notes").value = e.notes; $("save").textContent = "Salvar edição"; $("cancel").hidden = false; $("form-title").textContent = "Editar item"; $("title").focus(); }
+function removeEntry(e) { if (!confirm('Excluir "' + e.title + '"?')) return; if (persist(entries.filter(item => item.id !== e.id))) { if (editing === e.id) resetForm(); status("Item excluído."); } }
+function render() {
+  const query = $("search").value.trim().toLocaleLowerCase("pt-BR"), type = $("filter").value;
+  const shown = entries.filter(e => (!type || e.type === type) && [e.title,e.notes,e.url].join(" ").toLocaleLowerCase("pt-BR").includes(query));
+  $("count").textContent = shown.length + (shown.length === 1 ? " item" : " itens");
+  const list = $("list"); list.replaceChildren();
+  if (!shown.length) { list.append(element("p","Nenhum item encontrado.","muted")); return; }
+  shown.forEach(e => {
+const card = element("article","","card"); card.append(element("span",e.type,"tag"),element("h3",e.title));
+  if (e.notes) card.append(element("p",e.notes));
+  if (e.url && safeURL(e.url)) { const a = element("a","Abrir fonte ↗"); a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; card.append(a); }
+  const actions = element("div","","card-actions"), edit = element("button","Editar","secondary"), remove = element("button","Excluir","secondary");
+  edit.type = remove.type = "button"; edit.addEventListener("click",() => editEntry(e)); remove.addEventListener("click",() => removeEntry(e));
+  actions.append(edit,remove); card.append(actions); list.append(card);
+});
+}
+$("entry-form").addEventListener("submit",ev => {
+ev.preventDefault();
+const title = $("title").value.trim(), url = $("url").value.trim(), notes = $("notes").value.trim(), type = $("type").value;
+if (!title) { status("Informe um título."); $("title").focus(); return; }
+if (!safeURL(url)) { status("Use um link http ou https."); $("url").focus(); return; }
+const id = editing || Date.now().toString(36) + Math.random().toString(36).slice(2);
+const item = {id,type,title,url,notes};
+const next = editing ? entries.map(e => e.id === editing ? item : e) : [item,...entries];
+if (persist(next)) { resetForm(); status("Item salvo neste navegador."); }
+});
+$("cancel").addEventListener("click",() => { resetForm(); status("Edição cancelada."); });
+$("search").addEventListener("input",render); $("filter").addEventListener("change",render);
+$("export").addEventListener("click",() => {
+if (locked) { status("Os dados locais não puderam ser lidos; nada foi exportado."); return; }
+const blob = new Blob([JSON.stringify(entries,null,2)],{type:"application/json"}), link = document.createElement("a");
+                                                        link.href = URL.createObjectURL(blob); link.download = "atelie-pautas.json"; link.click(); setTimeout(() => URL.revokeObjectURL(link.href),1000);
+                                                       });
+const importLabel = document.querySelector('label[for="import"]'); importLabel.tabIndex = 0; importLabel.setAttribute("role","button");
+importLabel.addEventListener("keydown",ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); $("import").click(); } });
+$("import").addEventListener("change",async ev => {
+  const file = ev.target.files[0]; if (!file) return;
+try {
+if (file.size > 2000000) throw Error();
+  const data = JSON.parse(await file.text());
+  if (!Array.isArray(data) || data.length > 10000 || !data.every(e => valid(e) && e.title.length <= 150 && e.notes.length <= 3000 && e.url.length <= 2048)) throw Error();
+  if (confirm("Importar substituirá o acervo atual. Continuar?")) {
+const next = data.map((e,i) => ({id:Date.now().toString(36) + "-" + i,type:e.type,title:e.title.trim(),url:e.url,notes:e.notes}));
+    if (persist(next,true)) { resetForm(); status("Acervo importado."); }
+  }
+} catch { status("Arquivo inválido. Use um JSON exportado pelo Ateliê."); }
+ev.target.value = "";
+});
+render();
+</script>
+  </body>
+  </html>
