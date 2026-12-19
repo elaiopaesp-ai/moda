@@ -1,5 +1,15 @@
 # Conteúdo de moda
 
+## Ateliê de pautas
+
+A ferramenta em `index.html` permite adicionar, editar, excluir, pesquisar e filtrar referências e pautas. Ela começa com cinco fontes de moda.
+
+### Como abrir
+
+No GitHub, clique em **Code  Download ZIP**, descompacte o arquivo e abra `index.html` em um navegador moderno. A visualização do arquivo no GitHub mostra o código; não executa a ferramenta.
+
+Os dados ficam no armazenamento local desse navegador e não são enviados ao GitHub nem sincronizados entre dispositivos. Limpar os dados do navegador pode apagá-los. Use **Exportar JSON** para guardar uma cópia; **Importar JSON** substitui o acervo atual pela cópia escolhida.
+
 Banco inicial de referências e pautas para criar conteúdos de moda. As pautas são rascunhos editoriais para adaptar.
 
 ## Referências para pesquisar
